@@ -12,7 +12,19 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static design reference and copied assets are not part of the app source.
+    "doc/**",
+    "public/**",
   ]),
+  {
+    // The provided design is reproduced with its own CSS and raw <img> tags on
+    // purpose (next/image + font/css optimizations would alter the fixed design).
+    rules: {
+      "@next/next/no-img-element": "off",
+      "@next/next/no-css-tags": "off",
+      "@next/next/no-page-custom-font": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

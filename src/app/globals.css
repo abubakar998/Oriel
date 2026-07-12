@@ -1,49 +1,124 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Global styling comes from the provided design stylesheets loaded in layout.tsx
+ * (bootstrap.min.css, common.css, main.css, responsive.css). We intentionally do
+ * NOT redefine body/typography here so the provided design is preserved exactly.
+ * Only helpers for states the static design did not include live below.
+ */
+
+._app_error {
+  color: #e53e3e;
+  font-size: 13px;
+  margin-top: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+._app_field_error {
+  color: #e53e3e;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+._app_success {
+  color: #1a9e5f;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+._app_spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: _app_spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes _app_spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-html {
-  height: 100%;
+._app_muted {
+  color: #666;
+  font-size: 14px;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
-body {
-  min-height: 100%;
+/* Simple modal used for "who liked" lists */
+._app_modal_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 16px;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+._app_modal {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 380px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+._app_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+._app_modal_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #112032;
+}
+
+._app_modal_close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: #666;
+}
+
+._app_liker_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+._app_liker_avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+._app_avatar_fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #377dff;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
