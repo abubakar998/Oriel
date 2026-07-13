@@ -122,3 +122,214 @@ button:disabled {
   font-weight: 600;
   flex-shrink: 0;
 }
+
+/* ---------------------------------------------------------------------------
+ * Auth pages (login / register)
+ *
+ * The static design lays these out as a tall page you scroll: 100px section
+ * padding plus 40-60px gaps between every block. We keep its visual language
+ * but pin the section to one viewport and tighten the rhythm so the card fits
+ * without scrolling. The section — not the body — owns what little overflow is
+ * left, so short windows still reach the submit button.
+ * ------------------------------------------------------------------------ */
+/* `section._auth_page` — globals.css is emitted before the design's <link>s, so a
+ * bare `._auth_page` would lose the padding tie-break to `._social_login_wrapper` */
+section._auth_page {
+  height: 100dvh;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden auto;
+}
+
+._auth_page > ._social_login_wrap,
+._auth_page > ._social_registration_wrap {
+  width: 100%;
+}
+
+/* Illustration: scale to the space left over instead of its natural 633px.
+ * Centering goes on text-align, not display:flex — the dark-mode variant is
+ * hidden with display:none and a flex rule here would out-specify it. */
+._auth_page ._social_login_left_image,
+._auth_page ._social_registration_right {
+  text-align: center;
+}
+
+._auth_page ._social_login_left_image img,
+._auth_page ._social_registration_right img {
+  max-width: 100%;
+  max-height: min(62dvh, 520px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* The card */
+._auth_page ._social_login_content,
+._auth_page ._social_registration_content {
+  padding: 32px;
+  border-radius: 14px;
+  border: 1px solid rgba(17, 32, 50, 0.06);
+  box-shadow: 0 18px 48px rgba(17, 32, 50, 0.08);
+}
+
+/* Vertical rhythm: override the design's spacing helpers inside the card only */
+._auth_page ._mar_b28 {
+  margin-bottom: 12px;
+}
+._auth_page ._mar_b50 {
+  margin-bottom: 20px;
+}
+._auth_page ._mar_b40 {
+  margin-bottom: 16px;
+}
+._auth_page ._mar_b14 {
+  margin-bottom: 10px;
+}
+._auth_page ._mar_b8 {
+  margin-bottom: 6px;
+}
+._auth_page ._mar_t40 {
+  margin-top: 16px;
+}
+._auth_page ._mar_b60 {
+  margin-bottom: 16px;
+}
+
+._auth_page ._social_login_content_title,
+._auth_page ._social_registration_content_title {
+  font-size: 24px;
+}
+
+._auth_page ._left_logo,
+._auth_page ._right_logo {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Google button: fill the card instead of relying on 60px side padding */
+._auth_page ._social_login_content_btn,
+._auth_page ._social_registration_content_btn {
+  width: 100%;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+._auth_page ._social_login_content_btn:hover,
+._auth_page ._social_registration_content_btn:hover {
+  border-color: var(--color5);
+  background: var(--color9);
+}
+
+._auth_page ._social_login_label,
+._auth_page ._social_registration_label {
+  font-size: 14px;
+}
+
+/* The design's input is invisible on these pages: its border is var(--bcolor2),
+ * which common.css declares twice (#E8E8E8, then #F5F5F5 — the second wins), and
+ * it sits on a card that is the same #FFFFFF as the input itself. So: an explicit
+ * border, and a tinted fill so the field reads as a field even before focus. */
+._auth_page ._social_login_input,
+._auth_page ._social_registration_input {
+  height: 44px;
+  background: #f7f9fc;
+  border: 1px solid #d5dde7;
+  color: var(--color1);
+  font-size: 14px;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+._auth_page ._social_login_input:hover,
+._auth_page ._social_registration_input:hover {
+  border-color: #b6c2d1;
+}
+._auth_page ._social_login_input:focus,
+._auth_page ._social_registration_input:focus {
+  background: var(--bg2);
+  border-color: var(--color5);
+  box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.15);
+}
+
+/* The design paints the placeholder in var(--color) — the same near-black it uses
+ * for real body copy, so an empty field looks filled. Mute it. */
+._auth_page ._social_login_input::placeholder,
+._auth_page ._social_registration_input::placeholder,
+._auth_page ._social_login_input::-webkit-input-placeholder,
+._auth_page ._social_registration_input::-webkit-input-placeholder {
+  color: #9aa7b8;
+}
+
+/* Submit button: full width reads better than the design's fixed 116px padding */
+._auth_page ._btn1 {
+  width: 100%;
+  padding: 12px 16px !important;
+}
+
+._auth_page ._social_login_form_left_para {
+  cursor: pointer;
+  text-align: right;
+}
+
+._auth_page ._app_error,
+._auth_page ._app_success {
+  text-align: center;
+}
+
+/* Laptop-height screens: one more notch tighter so the card still fits */
+@media (max-height: 880px) {
+  section._auth_page {
+    padding: 16px 0;
+  }
+  ._auth_page ._social_login_content,
+  ._auth_page ._social_registration_content {
+    padding: 24px;
+  }
+  ._auth_page ._social_login_content_title,
+  ._auth_page ._social_registration_content_title {
+    font-size: 21px;
+  }
+  ._auth_page ._mar_b50 {
+    margin-bottom: 14px;
+  }
+  ._auth_page ._mar_b40 {
+    margin-bottom: 12px;
+  }
+  ._auth_page ._mar_b28 {
+    margin-bottom: 8px;
+  }
+  ._auth_page ._mar_b14 {
+    margin-bottom: 8px;
+  }
+  ._auth_page ._mar_t40 {
+    margin-top: 12px;
+  }
+  ._auth_page ._mar_b60 {
+    margin-bottom: 12px;
+  }
+  ._auth_page ._social_login_input,
+  ._auth_page ._social_registration_input {
+    height: 40px;
+  }
+  ._auth_page ._social_login_content_btn,
+  ._auth_page ._social_registration_content_btn {
+    padding: 9px 16px;
+  }
+}
+
+/* Stacked layout: the illustration is the first thing to give up its space */
+@media (max-width: 991px) {
+  section._auth_page {
+    height: auto;
+    min-height: 100dvh;
+  }
+  ._auth_page ._social_login_content,
+  ._auth_page ._social_registration_content {
+    margin-top: 20px;
+  }
+  ._auth_page ._social_login_left_image img,
+  ._auth_page ._social_registration_right img {
+    max-height: 30dvh;
+  }
+}

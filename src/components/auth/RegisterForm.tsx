@@ -55,7 +55,7 @@ export default function RegisterForm() {
   }
 
   return (
-    <section className="_social_registration_wrapper _layout_main_wrapper">
+    <section className="_social_registration_wrapper _layout_main_wrapper _auth_page">
       <div className="_shape_one">
         <img src="/assets/images/shape1.svg" alt="" className="_shape_img" />
         <img src="/assets/images/dark_shape.svg" alt="" className="_dark_shape" />
@@ -97,23 +97,9 @@ export default function RegisterForm() {
                 <p className="_social_registration_content_para _mar_b8">
                   Get Started Now
                 </p>
-                <h4 className="_social_registration_content_title _titl4 _mar_b50">
-                  Registration
-                </h4>
-                <button
-                  type="button"
-                  className="_social_registration_content_btn _mar_b40"
-                >
-                  <img
-                    src="/assets/images/google.svg"
-                    alt="Image"
-                    className="_google_img"
-                  />{" "}
-                  <span>Register with google</span>
-                </button>
+
                 <div className="_social_registration_content_bottom_txt _mar_b40">
-                  {" "}
-                  <span>Or</span>
+                  <span>--</span>
                 </div>
                 <form
                   className="_social_registration_form"
