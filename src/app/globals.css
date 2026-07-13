@@ -124,6 +124,23 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
+ * Comment action row (Like / Reply / Delete / timestamp)
+ *
+ * ._comment_reply_num is absolutely positioned inside ._comment_details, and that
+ * bubble is max-width:fit-content — so on a short comment the row inherits a very
+ * narrow available width and every item wraps onto its own line. Size the row to
+ * its own content and let it run past the bubble, which is what the design's
+ * `bottom: -37px` (below the bubble entirely) already assumes.
+ * ------------------------------------------------------------------------ */
+._comment_reply_num {
+  width: max-content;
+}
+
+._comment_reply_list li {
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
  * Feed post images
  *
  * The design constrains ._time_img to a border-radius and nothing else, so an

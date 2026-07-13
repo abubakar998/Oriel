@@ -128,7 +128,7 @@ export default function CommentItem({
                 )}
                 <li>
                   <span className="_time_link" suppressHydrationWarning>
-                    .{timeAgo(comment.created_at)}
+                    {timeAgo(comment.created_at)}
                   </span>
                 </li>
               </ul>
