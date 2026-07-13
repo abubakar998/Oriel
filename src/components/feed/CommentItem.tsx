@@ -43,38 +43,6 @@ export default function CommentItem({
             </p>
           </div>
 
-          <div className="_total_reactions">
-            {comment.like_count > 0 && (
-              <>
-                <div className="_total_react">
-                  <span className="_reaction_like">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
-                    </svg>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="_total"
-                  onClick={() => onShowLikers(comment.id)}
-                  style={{ background: "none", border: "none", cursor: "pointer" }}
-                >
-                  {comment.like_count}
-                </button>
-              </>
-            )}
-          </div>
-
           <div className="_comment_reply">
             <div className="_comment_reply_num">
               <ul className="_comment_reply_list">
@@ -131,6 +99,44 @@ export default function CommentItem({
                     {timeAgo(comment.created_at)}
                   </span>
                 </li>
+                {comment.like_count > 0 && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => onShowLikers(comment.id)}
+                      style={{
+                        background: "none",
+                        border: "none",
+                        cursor: "pointer",
+                        padding: 0,
+                      }}
+                    >
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 3,
+                        }}
+                      >
+                        <svg
+                          aria-hidden="true"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                        </svg>
+                        {comment.like_count}
+                      </span>
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           </div>

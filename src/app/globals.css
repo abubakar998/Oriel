@@ -136,7 +136,14 @@ button:disabled {
   width: max-content;
 }
 
+/* The design spaces these with `margin: 0 2px` and a trailing "." on each label.
+ * A real gap reads better now that the row ends with the like count. */
+._comment_reply_list {
+  gap: 12px;
+}
+
 ._comment_reply_list li {
+  margin: 0;
   white-space: nowrap;
 }
 

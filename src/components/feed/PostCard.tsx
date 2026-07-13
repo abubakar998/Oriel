@@ -247,24 +247,28 @@ export default function PostCard({
 
       {/* Reaction summary */}
       <div className="_feed_inner_timeline_total_reacts _padd_r24 _padd_l24 _mar_b26">
+        {/* Not _feed_inner_timeline_total_reacts_para: the design makes that a
+            32px circle for the "+12" bubble over stacked avatars, so a text count
+            gets clipped inside it. Use the same text style as the comment count. */}
         <div className="_feed_inner_timeline_total_reacts_image">
-          {likeCount > 0 ? (
-            <button
-              type="button"
-              className="_feed_inner_timeline_total_reacts_para"
-              onClick={() =>
-                setLikers({
-                  title: "Liked by",
-                  endpoint: `/api/posts/${post.id}/likers`,
-                })
-              }
-              style={{ background: "none", border: "none", cursor: "pointer" }}
-            >
-              {likeCount} {likeCount === 1 ? "like" : "likes"}
-            </button>
-          ) : (
-            <span className="_app_muted">Be the first to like</span>
-          )}
+          <p className="_feed_inner_timeline_total_reacts_para1" style={{ margin: 0 }}>
+            {likeCount > 0 ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setLikers({
+                    title: "Liked by",
+                    endpoint: `/api/posts/${post.id}/likers`,
+                  })
+                }
+                style={{ background: "none", border: "none", cursor: "pointer" }}
+              >
+                <span>{likeCount}</span> Like{likeCount === 1 ? "" : "s"}
+              </button>
+            ) : (
+              <span className="_app_muted">Be the first to like</span>
+            )}
+          </p>
         </div>
         <div className="_feed_inner_timeline_total_reacts_txt">
           <p className="_feed_inner_timeline_total_reacts_para1">
