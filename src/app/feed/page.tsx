@@ -50,11 +50,15 @@ export default async function FeedPage() {
           <div className="_layout_inner_wrap">
             <div className="row justify-content-center">
               <div className="col-xl-8 col-lg-10 col-md-12">
-                <Feed
-                  user={viewer}
-                  initialPosts={initialPosts}
-                  initialCursor={initialCursor}
-                />
+                {/* The shell is fixed-height: _main_layout and _layout_inner_wrap
+                    both clip. _layout_middle_wrap is the design's scroll box. */}
+                <div className="_layout_middle_wrap">
+                  <Feed
+                    user={viewer}
+                    initialPosts={initialPosts}
+                    initialCursor={initialCursor}
+                  />
+                </div>
               </div>
             </div>
           </div>

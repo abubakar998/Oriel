@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Avatar from "./Avatar";
 import { createClient } from "@/lib/supabase/client";
+import { prepareImage, MAX_UPLOAD_BYTES } from "@/lib/image";
 import type { AuthorSummary, Post, Visibility } from "@/lib/types";
 
 export default function PostComposer({
@@ -18,22 +19,44 @@ export default function PostComposer({
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [preparing, setPreparing] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  function pickFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
+  function showPreview(f: File | null) {
+    setPreview((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return f ? URL.createObjectURL(f) : null;
+    });
+  }
+
+  async function pickFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const picked = e.target.files?.[0] ?? null;
     setError(null);
-    if (f && f.size > 5 * 1024 * 1024) {
-      setError("Image must be 5MB or smaller");
+    if (!picked) {
+      clearImage();
       return;
     }
-    setFile(f);
-    setPreview(f ? URL.createObjectURL(f) : null);
+
+    setPreparing(true);
+    try {
+      // Downscale first: a 12MP photo becomes a few hundred KB, so the size cap
+      // only rejects what genuinely cannot be shrunk (e.g. a huge animated GIF).
+      const ready = await prepareImage(picked);
+      if (ready.size > MAX_UPLOAD_BYTES) {
+        setError("Image must be 5MB or smaller");
+        clearImage();
+        return;
+      }
+      setFile(ready);
+      showPreview(ready);
+    } finally {
+      setPreparing(false);
+    }
   }
 
   function clearImage() {
     setFile(null);
-    setPreview(null);
+    showPreview(null);
     if (fileInput.current) fileInput.current.value = "";
   }
 
@@ -49,7 +72,7 @@ export default function PostComposer({
     const supabase = createClient();
     const { error: upErr } = await supabase.storage
       .from(data.bucket)
-      .uploadToSignedUrl(data.path, data.token, f);
+      .uploadToSignedUrl(data.path, data.token, f, { contentType: f.type });
     if (upErr) throw new Error(upErr.message);
     return data.path as string;
   }
@@ -145,6 +168,7 @@ export default function PostComposer({
                 type="button"
                 className="_feed_inner_text_area_bottom_photo_link"
                 onClick={() => fileInput.current?.click()}
+                disabled={preparing}
               >
                 <span className="_feed_inner_text_area_bottom_photo_iamge _mar_img">
                   <svg
@@ -160,7 +184,7 @@ export default function PostComposer({
                     />
                   </svg>
                 </span>
-                Photo
+                {preparing ? "Optimizing…" : "Insert Photo"}
               </button>
               <input
                 ref={fileInput}
@@ -188,7 +212,7 @@ export default function PostComposer({
               <button
                 type="submit"
                 className="_feed_inner_text_area_btn_link"
-                disabled={submitting}
+                disabled={submitting || preparing}
               >
                 {submitting ? (
                   <span className="_app_spinner" />
